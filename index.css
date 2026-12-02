@@ -23,16 +23,16 @@
 
   [data-theme="LIGHT"],
   [data-theme="WHITE"] {
-    --bg-main: #e2e8f0;
-    --bg-panel: #ffffff;
-    --bg-input: #f1f5f9;
-    --bg-btn: #ffffff;
-    --bg-btn-active: #64748b;
-    --border-base: #cbd5e1;
-    --text-base: #1e293b;
-    --text-bright: #020617;
-    --accent: #334155;
-    --active-color: #0891b2;
+    --bg-main: #EFEFEF;
+    --bg-panel: #FFFFFF;
+    --bg-input: #F2F2F2;
+    --bg-btn: #FFFFFF;
+    --bg-btn-active: #525252;
+    --border-base: #C4C4C4;
+    --text-base: #525252;
+    --text-bright: #1F1F1F;
+    --accent: #525252;
+    --active-color: #333333;
   }
 
   [data-theme="MONO"],
@@ -200,6 +200,51 @@
     color: var(--text-bright, #ffffff);
   }
 
+
+  /* LIGHT / WHITE theme: 青みを排除した無彩色ニュートラルグレー */
+  [data-theme="LIGHT"] .ss-btn-active,
+  [data-theme="WHITE"] .ss-btn-active {
+    background-color: #525252 !important;
+    color: #FFFFFF !important;
+    border-color: #525252 !important;
+  }
+
+  [data-theme="LIGHT"] .ss-tab-active,
+  [data-theme="WHITE"] .ss-tab-active {
+    background-color: #525252 !important;
+    color: #FFFFFF !important;
+    border-color: #525252 !important;
+  }
+
+  [data-theme="LIGHT"] .ss-slider,
+  [data-theme="WHITE"] .ss-slider {
+    background-color: #D4D4D4;
+    accent-color: #525252;
+  }
+
+  [data-theme="LIGHT"] .ss-slider::-webkit-slider-thumb,
+  [data-theme="WHITE"] .ss-slider::-webkit-slider-thumb {
+    background: #525252;
+    border-color: #FFFFFF;
+  }
+
+  [data-theme="LIGHT"] .ss-slider::-webkit-slider-thumb:hover,
+  [data-theme="WHITE"] .ss-slider::-webkit-slider-thumb:hover {
+    background: #1F1F1F;
+  }
+
+  [data-theme="LIGHT"] .ss-status-bar,
+  [data-theme="WHITE"] .ss-status-bar {
+    background-color: #EFEFEF;
+    border-top-color: #C4C4C4;
+    color: #666666;
+  }
+
+  [data-theme="LIGHT"] ::selection,
+  [data-theme="WHITE"] ::selection {
+    background-color: #525252;
+    color: #FFFFFF;
+  }
 
   /* PEPER theme specific overrides */
   [data-theme="PEPER"] .ss-btn-active {
