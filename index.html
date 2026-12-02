@@ -17,6 +17,34 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("solid_typography_theme");
+          var theme =
+            saved === "WHITE"
+              ? "LIGHT"
+              : saved === "NAVY" || !saved
+                ? "PEPER"
+                : saved;
+          document.documentElement.setAttribute("data-theme", theme);
+          var bgMap = {
+            LIGHT: "#EFEFEF",
+            PEPER: "#F2EFE6",
+            MONO: "#0a0c10",
+            DARK: "#0a0c10",
+            OBSIDIAN: "#09090b",
+            BLACK: "#050505",
+            RED: "#0e0607"
+          };
+          if (bgMap[theme]) {
+            document.documentElement.style.backgroundColor = bgMap[theme];
+          }
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "PEPER");
+        }
+      })();
+    </script>
+    <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('./sw.js').then((registration) => {

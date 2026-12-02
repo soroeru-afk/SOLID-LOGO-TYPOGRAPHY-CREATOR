@@ -1570,10 +1570,15 @@ const App: React.FC = () => {
 
   const [autoRotate, setAutoRotate] = useState(false);
   const [uiTheme, setUiTheme] = useState<string>(() => {
-    const saved = localStorage.getItem("solid_typography_theme");
-    if (saved === "WHITE") return "LIGHT";
-    if (saved === "NAVY") return "PEPER";
-    return saved || "PEPER";
+    let initial = "PEPER";
+    try {
+      const saved = localStorage.getItem("solid_typography_theme");
+      if (saved === "WHITE") initial = "LIGHT";
+      else if (saved === "NAVY" || !saved) initial = "PEPER";
+      else initial = saved;
+    } catch (e) {}
+    document.documentElement.setAttribute("data-theme", initial);
+    return initial;
   });
   const [isThemeDropdownOpen, setIsThemeDropdownOpen] = useState(false);
   const themeDropdownRef = useRef<HTMLDivElement>(null);
@@ -2517,6 +2522,7 @@ const App: React.FC = () => {
   // Theme Sync & PWA theme-color dynamic update
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", uiTheme);
+    document.documentElement.style.backgroundColor = "";
     try {
       localStorage.setItem("solid_typography_theme", uiTheme);
       localStorage.setItem("solid_typography_uiTheme", uiTheme);

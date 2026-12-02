@@ -1,4 +1,4 @@
-const CACHE_NAME = 'typography-cache-v1.0.7';
+const CACHE_NAME = 'typography-cache-v1.0.8';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
