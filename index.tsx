@@ -7,6 +7,9 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import './index.css';
+import { initPwaInitialWindowSize } from './pwaWindowResize';
+
+initPwaInitialWindowSize('solid-logo-typography-creator:pwa-initial-sized-v1');
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
