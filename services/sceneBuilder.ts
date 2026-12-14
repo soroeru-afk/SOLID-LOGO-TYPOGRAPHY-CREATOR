@@ -48,6 +48,7 @@ export const buildThreeJsScene = (
   const THICKNESS = ${thickness};
   const IS_TRANSPARENT = ${isTransparent};
   let LIGHTING = ${lighting};
+  let distToFront = RESOLUTION * 1.5;
 
   const scene = new THREE.Scene();
   if (IS_TRANSPARENT) {
@@ -269,7 +270,7 @@ export const buildThreeJsScene = (
     const pixelsPerUnit = (img.width * finalScale2D) / w;
     const panUnitX = -(${imagePanX}) / pixelsPerUnit;
     const panUnitY = (${imagePanY}) / pixelsPerUnit;
-    const distToFront = window.innerHeight / (2 * Math.tan(22.5 * Math.PI / 180) * pixelsPerUnit);
+    distToFront = window.innerHeight / (2 * Math.tan(22.5 * Math.PI / 180) * pixelsPerUnit);
     
     camera.position.set(panUnitX, panUnitY, distToFront + (THICKNESS / 2));
     controls.target.set(panUnitX, panUnitY, 0);
@@ -293,6 +294,20 @@ export const buildThreeJsScene = (
       lights[1].intensity = 1.2 * LIGHTING; // dir1
       lights[2].intensity = 1.0 * LIGHTING; // dir2
       lights[3].intensity = 2.0 * LIGHTING; // spot
+    } else if (e.data.type === 'UPDATE_BG') {
+      const nextIsTransparent = Boolean(e.data.isTransparent);
+      const nextColor = parseInt((e.data.value || '#FFFFFF').replace('#', '0x'));
+      if (nextIsTransparent) {
+        scene.background = null;
+        scene.fog = null;
+      } else {
+        scene.background = new THREE.Color(nextColor);
+        if (scene.fog) {
+          scene.fog.color.setHex(nextColor);
+        } else {
+          scene.fog = new THREE.Fog(nextColor, distToFront * 0.8, distToFront * 3.0);
+        }
+      }
     } else if (e.data.type === 'REQUEST_THUMBNAIL') {
       renderer.render(scene, camera);
       const dataUrl = renderer.domElement.toDataURL('image/png');
